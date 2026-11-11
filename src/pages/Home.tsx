@@ -41,26 +41,12 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Categorias */}
-      <Container className="pt-16">
-        <Reveal><SectionHeading eyebrow="Categorias" title="Tudo para quem você ama" /></Reveal>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-          {categories.map((c, i) => (
-            <Reveal key={c.id} delay={i * 60}>
-              <Link to={`/produtos?categoria=${c.id}`} className="group flex h-full flex-col items-center gap-3 rounded-3xl bg-white p-5 text-center shadow-md ring-1 ring-brand-100 transition-all hover:-translate-y-1 hover:bg-brand-600 hover:text-white">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-100 text-brand-600 transition-colors group-hover:bg-white/20 group-hover:text-white"><Icon name={c.icon} className="h-7 w-7" /></span>
-                <span className="font-display text-lg font-extrabold leading-tight">{c.label}</span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
 
       {/* Marca */}
       <Container className="grid items-center gap-10 pt-24 md:grid-cols-2">
-        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] shadow-xl"><PhotoSlot src="/quemSOMOS.jpg" alt="Equipe e pets da Planeta Animal" /></Reveal>
+        <Reveal className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] shadow-xl"><PhotoSlot src="/quemSOMOS.jpg" alt="Equipe e pets do Planeta Animal" /></Reveal>
         <Reveal delay={100}>
-          <SectionHeading eyebrow="Quem somos" title={`Conheça a ${brand.name}`} />
+          <SectionHeading eyebrow="Quem somos" title={`Conheça o ${brand.name}`} />
           {/* Texto institucional oficial entra aqui */}
           <p className="-mt-4 text-lg text-ink/75">Somos um pet shop com unidades em Fortaleza e Caucaia, dedicado ao bem-estar de cães e gatos e à tranquilidade de quem cuida deles.</p>
           <Button to="/sobre" variant="primary" className="mt-6">Conhecer a empresa</Button>
@@ -76,6 +62,21 @@ export default function Home() {
           </div>
         </Container>
       )}
+
+  {/* Categorias */}
+      <Container className="pt-16">
+        <Reveal><SectionHeading eyebrow="Categorias" title="Tudo para quem você ama" /></Reveal>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+          {categories.map((c, i) => (
+            <Reveal key={c.id} delay={i * 60}>
+              <Link to={`/produtos?categoria=${c.id}`} className="group flex h-full flex-col items-center gap-3 rounded-3xl bg-white p-5 text-center shadow-md ring-1 ring-brand-100 transition-all hover:-translate-y-1 hover:bg-brand-600 hover:text-white">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-100 text-brand-600 transition-colors group-hover:bg-white/20 group-hover:text-white"><Icon name={c.icon} className="h-7 w-7" /></span>
+                <span className="font-display text-lg font-extrabold leading-tight">{c.label}</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
 
       {/* Produtos em destaque */}
       <Container className="pt-24">

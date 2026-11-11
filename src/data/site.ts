@@ -103,6 +103,7 @@ export const categories = [
   { id: 'higiene', label: 'Higiene e cuidados', icon: 'droplets' },
   { id: 'acessorios', label: 'Acessórios', icon: 'tag' },
   { id: 'saude', label: 'Saúde e bem-estar', icon: 'heart' },
+  { id: 'rural', label: 'Rural e equinos', icon: 'tag' },
 ] as const
 
 
@@ -112,5 +113,7 @@ export const instagramPosts: string[] = [
   '/insta/post-3.jpg',
   '/insta/post-4.jpg',
 ]
+
+
 
 export type CategoryId = (typeof categories)[number]['id']
