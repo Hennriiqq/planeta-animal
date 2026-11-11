@@ -3,8 +3,6 @@ import { primaryWhatsapp, whatsappLink } from './links'
 
 export interface ContactPayload {
   name: string
-  email: string
-  phone: string
   subject: string
   message: string
 }
@@ -20,11 +18,9 @@ export function buildContactMessage(p: ContactPayload): string {
     '',
     `*Nome:* ${p.name.trim()}`,
     `*Assunto:* ${p.subject.trim()}`,
-    `*Telefone:* ${p.phone.trim()}`,
+    `*Mensagem:* ${p.message.trim()}`,
   ]
-  if (p.email.trim()) lines.push(`*E-mail:* ${p.email.trim()}`)
-  lines.push('', p.message.trim())
-  return lines.join('\n')
+return lines.join('\n')
 }
 
 /** Link de WhatsApp que substitui o formulário quando não há backend. */

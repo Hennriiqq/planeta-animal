@@ -12,8 +12,6 @@ const empty: ContactPayload = { name: '', email: '', phone: '', subject: '', mes
 function validate(v: ContactPayload): Errors {
   const e: Errors = {}
   if (v.name.trim().length < 2) e.name = 'Informe seu nome.'
-  if (v.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = 'Informe um e-mail válido.'
-  if (v.phone.replace(/\D/g, '').length < 10) e.phone = 'Informe um telefone com DDD.'
   if (v.subject.trim().length < 3) e.subject = 'Informe o assunto.'
   if (v.message.trim().length < 10) e.message = 'Escreva pelo menos 10 caracteres.'
   return e
@@ -70,8 +68,8 @@ export default function Contato() {
       <PageHero eyebrow="Contato" title="Vamos conversar?" text="Envie uma mensagem ou fale direto com a unidade mais próxima." />
       <Container className="grid gap-10 pt-12 lg:grid-cols-5">
         <form onSubmit={onSubmit} noValidate className="space-y-4 rounded-3xl bg-white p-6 shadow-md ring-1 ring-brand-100 sm:p-8 lg:col-span-3">
-          <div className="grid gap-4 sm:grid-cols-2">{field('name', 'Nome')}{field('email', 'E-mail (opcional)', 'email')}</div>
-          <div className="grid gap-4 sm:grid-cols-2">{field('phone', 'Telefone', 'tel')}{field('subject', 'Assunto')}</div>
+          {field('name', 'Nome')}
+          {field('subject', 'Assunto')}
           <div>
             <label htmlFor="message" className="mb-1 block font-bold text-brand-900">Mensagem</label>
             <textarea id="message" rows={5} value={values.message} onChange={change('message')} aria-invalid={!!errors.message}

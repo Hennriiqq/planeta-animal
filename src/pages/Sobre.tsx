@@ -3,16 +3,21 @@ import Seo from '../components/Seo'
 import { Button, Container, PageHero, PhotoSlot, Reveal, SectionHeading } from '../components/ui'
 
 /** Textos editáveis: preencher com o conteúdo institucional oficial. */
+
 const content = {
-  history: 'História da empresa: conteúdo oficial a ser publicado.',
-  who: 'A Planeta Animal Pet Shop atende famílias de Fortaleza e Caucaia com produtos e cuidados para cães e gatos.',
-  mission: 'Missão: conteúdo oficial a ser publicado.',
-  commitment: 'Compromisso com o bem-estar animal: conteúdo oficial a ser publicado.',
+  who: 'A Planeta Animal Pet Shop atende famílias de Fortaleza e Caucaia com rações, produtos veterinários, banho e tosa e uma linha completa para cães, gatos e animais de campo.',
+  history:
+    'Fundada em [ano] por [nome], a Planeta Animal cresceu com o carinho dos clientes e hoje reúne cinco unidades em Fortaleza e Caucaia. Em cada loja, a nossa equipe cuida de quem faz parte da sua família, do pet de casa ao cavalo do sítio.',
+  mission:
+    'Cuidar da saúde e do bem-estar dos animais com produtos de qualidade e atendimento de verdade, para que cada tutor se sinta seguro ao confiar o seu pet à gente.',
+  commitment:
+    'Acreditamos que todo animal merece nutrição adequada, cuidado com a saúde e respeito. Por isso, orientamos os tutores com atenção e indicamos o acompanhamento de um médico veterinário sempre que necessário.',
 }
+
 const values = [
-  { icon: HeartHandshake, title: 'Carinho', text: 'Valor a confirmar com a empresa.' },
-  { icon: ShieldCheck, title: 'Confiança', text: 'Valor a confirmar com a empresa.' },
-  { icon: Sparkles, title: 'Qualidade', text: 'Valor a confirmar com a empresa.' },
+  { icon: HeartHandshake, title: 'Carinho', text: 'Tratamos cada pet como parte da família, do atendimento no balcão ao banho e tosa.' },
+  { icon: ShieldCheck, title: 'Confiança', text: 'Produtos de marcas conhecidas e orientação responsável para você escolher com segurança.' },
+  { icon: Sparkles, title: 'Variedade', text: 'Da ração para cães e gatos à linha rural para cavalos e aves, você encontra tudo em um só lugar.' },
 ]
 
 export default function Sobre() {
