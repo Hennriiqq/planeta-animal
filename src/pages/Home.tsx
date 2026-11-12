@@ -1,10 +1,9 @@
 import { ArrowRight, MapPin, MessageCircle, PawPrint } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
-import { Button, Container, Icon, Instagram, PawPattern, PhotoSlot, Reveal, SectionHeading, EmptyState } from '../components/ui'
-import { ProductCard, ServiceCard, UnitCard } from '../components/cards'
+import { Button, Container, Icon, Instagram, PawPattern, PhotoSlot, Reveal, SectionHeading, } from '../components/ui'
+import { ServiceCard, UnitCard } from '../components/cards'
 import { brand, categories, categoryToPet, instagramPosts, units } from '../data/site'
-import { products } from '../data/products'
 import { services } from '../data/services'
 import { primaryWhatsapp, whatsappLink } from '../lib/links'
 
@@ -16,7 +15,6 @@ function categoryHref(id: string) {
 
 export default function Home() {
   const wa = primaryWhatsapp(units)
-  const featured = products.filter((p) => p.featured).slice(0, 4)
   const confirmedServices = services.filter((s) => s.confirmed).slice(0, 3)
 
   return (
@@ -113,7 +111,7 @@ export default function Home() {
             </Link>
           </Reveal>
         </div>
-      </Container>
+      </Container>``
 
       {/* Unidades */}
       <Container className="pt-16 sm:pt-24">
