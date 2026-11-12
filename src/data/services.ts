@@ -41,8 +41,7 @@ export const services: Service[] = [
     icon: 'truck',
     confirmed: true,
   },
-
-    {
+  {
     id: 'linha-rural',
     title: 'Linha Rural',
     description: 'Rações e produtos para aves, cavalos e animais de fazenda. Consulte a disponibilidade na unidade.',
@@ -50,8 +49,8 @@ export const services: Service[] = [
     confirmed: true,
   },
   {
-    id: 'taxi-dog',
-    title: 'Táxi Dog',
+    id: 'pet-taxi',
+    title: 'Pet Táxi',
     description: 'Buscamos e levamos o seu pet. Consulte a área de atendimento da unidade.',
     icon: 'truck',
     confirmed: true,

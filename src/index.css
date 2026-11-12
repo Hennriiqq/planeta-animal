@@ -39,18 +39,44 @@
   }
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
 body {
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-cream);
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.1; }
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
 
 /* Entrada suave ao rolar */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Painéis deslizantes (carrinho) */
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-drawer-in { animation: drawer-in .28s cubic-bezier(.22, 1, .36, 1); }
+.animate-fade-in { animation: fade-in .2s ease-out; }
+
+/* Faixas de filtros com rolagem horizontal no celular */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -96,6 +96,15 @@ export const navItems = [
   { to: '/contato', label: 'Contato' },
 ]
 
+/** Filtros por tipo de pet usados no catálogo. */
+export const petFilters = [
+  { id: 'todos', label: 'Todos os pets' },
+  { id: 'cachorro', label: 'Cachorros' },
+  { id: 'gato', label: 'Gatos' },
+] as const
+
+export type PetFilter = (typeof petFilters)[number]['id']
+
 export const categories = [
   { id: 'cachorros', label: 'Cachorros', icon: 'dog' },
   { id: 'gatos', label: 'Gatos', icon: 'cat' },
@@ -106,6 +115,17 @@ export const categories = [
   { id: 'rural', label: 'Rural e equinos', icon: 'tag' },
 ] as const
 
+/**
+ * Atalhos de público: "Cachorros" e "Gatos" filtram por pet, não por categoria.
+ * Mantém os links da home funcionando sem cair em uma busca vazia.
+ */
+export const categoryToPet: Record<string, PetFilter | undefined> = {
+  cachorros: 'cachorro',
+  gatos: 'gato',
+}
+
+/** Categorias de produto (sem os atalhos por pet). */
+export const productCategories = categories.filter((c) => !(c.id in categoryToPet))
 
 export const instagramPosts: string[] = [
   '/insta/post-1.jpg',
@@ -113,7 +133,5 @@ export const instagramPosts: string[] = [
   '/insta/post-3.jpg',
   '/insta/post-4.jpg',
 ]
-
-
 
 export type CategoryId = (typeof categories)[number]['id']

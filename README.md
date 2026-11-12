@@ -28,6 +28,14 @@ npm run build    # produção (pasta dist/)
 
 Campos `null` significam "ainda não confirmado": os botões ficam desabilitados e o texto mostra "em breve".
 
+## Catálogo e filtros
+
+Os filtros ficam na URL (compartilhável e sem recarregar a página):
+
+- `/produtos?categoria=alimentacao`
+- `/produtos?pet=gato` (aceita `cachorro` ou `gato`)
+- `/produtos?q=ração` (busca por nome/descrição; combina com os demais)
+
 ## Como o pedido funciona
 
 1. O cliente adiciona produtos ao carrinho (fica salvo no `localStorage`).
@@ -54,6 +62,8 @@ Não use `/public/...` nem caminhos relativos: eles quebram no build de produç�
 - **Sem** `VITE_CONTACT_ENDPOINT`: o formulário abre o WhatsApp com a mensagem
   pronta (nada é simulado).
 - **Com** `VITE_CONTACT_ENDPOINT`: envia um `POST` JSON para esse endpoint.
+- E-mail e telefone são opcionais; quando preenchidos, entram na mensagem e no
+  JSON enviado.
 
 ## Pendências para o conteúdo oficial
 
@@ -62,8 +72,8 @@ Não use `/public/...` nem caminhos relativos: eles quebram no build de produç�
 - Horários e WhatsApp de cada unidade — **conferir os números** em `site.ts`.
 - Fotos reais (hero, unidades, feed do Instagram) — hoje há arquivos grandes
   (até ~2 MB); vale converter para WebP e redimensionar.
-- Produtos, serviços e textos institucionais. Serviços com `confirmed: false`
-  não aparecem no site.
+- Revisão dos produtos, serviços e textos institucionais. Serviços com
+  `confirmed: false` não aparecem no site.
 - Endpoint do formulário de contato (opcional).
 
 ## Deploy

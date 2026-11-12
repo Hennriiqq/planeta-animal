@@ -7,7 +7,11 @@ import { mapsLink, primaryWhatsapp, whatsappLink } from '../lib/links'
 import { submitContact, contactEndpoint, contactWhatsappLink, type ContactPayload } from '../lib/submitContact'
 
 type Errors = Partial<Record<keyof ContactPayload, string>>
-const empty: ContactPayload = { name: '', email: '', phone: '', subject: '', message: '' }
+const empty: ContactPayload = {
+  name: '', subject: '', message: '',
+  email: '',
+  phone: ''
+}
 
 function validate(v: ContactPayload): Errors {
   const e: Errors = {}

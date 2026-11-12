@@ -31,6 +31,15 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines])
 
+  // Mantém o carrinho sincronizado entre abas abertas.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) setLines(loadLines())
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+
   const add = useCallback((id: string) => {
     setLines((prev) => {
       const found = prev.find((l) => l.id === id)

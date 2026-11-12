@@ -6,6 +6,7 @@ import { formatPrice } from '../data/products'
 import { units } from '../data/site'
 import { buildOrderMessage, type DeliveryMode } from '../lib/order'
 import { whatsappLink } from '../lib/links'
+import { useDialog } from '../hooks/useDialog'
 import { Button, PhotoSlot } from './ui'
 
 const field =
@@ -27,8 +28,10 @@ export default function CartDrawer() {
   const [mode, setMode] = useState<DeliveryMode>('retirada')
   const [name, setName] = useState('')
   const [notes, setNotes] = useState('')
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
+
+  useDialog(isOpen, close, panelRef)
 
   // Fecha o carrinho ao trocar de página (ex.: "Ver produtos").
   useEffect(() => { close() }, [pathname, close])
@@ -41,19 +44,6 @@ export default function CartDrawer() {
       /* armazenamento indisponível: seleção vale só para esta sessão */
     }
   }, [unitSlug])
-
-  // Esc fecha, rolagem do fundo travada e foco vai para o botão de fechar.
-  useEffect(() => {
-    if (!isOpen) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [isOpen, close])
 
   if (!isOpen) return null
 
@@ -72,15 +62,26 @@ export default function CartDrawer() {
   else if (!unit.whatsapp) hint = `O WhatsApp da unidade ${unit.name} ainda não foi cadastrado. Escolha outra unidade.`
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Carrinho de compras">
-      <button className="absolute inset-0 bg-brand-900/60" onClick={close} aria-label="Fechar carrinho" tabIndex={-1} />
-      <aside className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream shadow-2xl">
-        <header className="flex items-center justify-between border-b border-brand-100 px-5 py-4">
-          <h2 className="flex items-center gap-2 text-2xl font-extrabold text-brand-900">
-            <ShoppingBag className="h-6 w-6 text-brand-600" aria-hidden />
-            Seu pedido {count > 0 && <span className="text-base text-ink/60">({count})</span>}
+    <div className="fixed inset-0 z-50">
+      <button
+        className="absolute inset-0 animate-fade-in bg-brand-900/60"
+        onClick={close}
+        aria-label="Fechar carrinho"
+        tabIndex={-1}
+      />
+      <aside
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        className="absolute inset-y-0 right-0 flex h-dvh w-full animate-drawer-in flex-col bg-cream shadow-2xl sm:max-w-md"
+      >
+        <header className="flex items-center justify-between gap-3 border-b border-brand-100 px-5 py-4">
+          <h2 id="cart-title" className="flex items-center gap-2 text-xl font-extrabold text-brand-900 sm:text-2xl">
+            <ShoppingBag className="h-6 w-6 shrink-0 text-brand-600" aria-hidden />
+            Seu pedido {count > 0 && <span className="text-base text-ink/60" aria-live="polite">({count})</span>}
           </h2>
-          <button ref={closeRef} onClick={close} aria-label="Fechar carrinho" className="grid h-11 w-11 place-items-center rounded-full hover:bg-brand-100">
+          <button onClick={close} aria-label="Fechar carrinho" className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-brand-100">
             <X aria-hidden />
           </button>
         </header>
@@ -93,7 +94,7 @@ export default function CartDrawer() {
           </div>
         ) : (
           <>
-            <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
+            <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5">
               <ul className="space-y-3">
                 {items.map(({ product, qty }) => (
                   <li key={product.id} className="flex gap-3 rounded-2xl bg-white p-3 ring-1 ring-brand-100">
@@ -143,14 +144,14 @@ export default function CartDrawer() {
               </div>
             </div>
 
-            <footer className="space-y-3 border-t border-brand-100 bg-white px-5 py-4">
-              <div className="flex items-baseline justify-between">
+            <footer className="space-y-3 border-t border-brand-100 bg-white px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <div className="flex items-baseline justify-between gap-4">
                 <span className="font-bold text-ink/70">{hasUnpriced ? 'Total parcial' : 'Total'}</span>
                 <span className="text-2xl font-extrabold text-brand-900">{formatPrice(total)}</span>
               </div>
               {hasUnpriced && <p className="text-sm text-ink/60">Alguns itens estão sem preço e serão confirmados pela loja.</p>}
               {hint && <p className="text-sm font-bold text-brand-700" role="status">{hint}</p>}
-              <Button variant="whatsapp" href={link ?? undefined} disabled={!link} className="w-full">
+              <Button variant="whatsapp" href={link} className="w-full">
                 <MessageCircle className="h-5 w-5" aria-hidden />Enviar pedido pelo WhatsApp
               </Button>
               <button onClick={clear} className="w-full text-sm font-bold text-ink/60 underline-offset-4 hover:text-red-600 hover:underline">Esvaziar carrinho</button>
