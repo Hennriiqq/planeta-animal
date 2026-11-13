@@ -47,16 +47,6 @@ O número de WhatsApp de cada unidade vem de `src/data/site.ts`. Se
 `brand.whatsapp` for preenchido, ele passa a ser o contato geral usado nos
 botões de produto/serviço; o pedido continua indo para a unidade escolhida.
 
-## Imagens
-
-Arquivos em `public/` são servidos a partir da raiz. Use sempre caminhos com
-barra inicial:
-
-- `public/hero.jpg` → `'/hero.jpg'`
-- `public/produtos/caixa.jpg` → `'/produtos/caixa.jpg'`
-
-Não use `/public/...` nem caminhos relativos: eles quebram no build de produção.
-
 ## Formulário de contato
 
 - **Sem** `VITE_CONTACT_ENDPOINT`: o formulário abre o WhatsApp com a mensagem
