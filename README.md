@@ -2,6 +2,8 @@
 
 React + TypeScript + Tailwind CSS v4 + React Router + Lucide.
 
+(SITE TESTE *NÂO FUNCIONANDO*)
+
 O catálogo é **estático no código** (sem banco de dados). O cliente monta o
 carrinho e finaliza o pedido pelo WhatsApp da unidade escolhida, com a mensagem
 já preenchida. O formulário de contato também cai no WhatsApp quando não há
